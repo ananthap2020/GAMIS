@@ -9,16 +9,21 @@ import orderRouter from './routers/order.router.js';
 dbconnect();
 const app = express();
 app.use(express.json());
+const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:3000')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
 app.use(cors({
     credentials: true,
-    origin: ['`${process.env.REACT_APP_API_URL}`'],
+    origin: allowedOrigins,
 }));
 app.use('/api/foods',foodRouter);
 app.use('/api/users',userRouter);
 app.use('/api/orders',orderRouter);
 
 
-const PORT=8080;
+const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
     console.log('listening on port' + PORT);
 }); 
