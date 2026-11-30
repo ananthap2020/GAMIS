@@ -22,8 +22,15 @@ app.use('/api/foods',foodRouter);
 app.use('/api/users',userRouter);
 app.use('/api/orders',orderRouter);
 
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'ok' });
+});
 
-const PORT = process.env.PORT || 8080;
-app.listen(PORT, () => {
-    console.log('listening on port' + PORT);
-}); 
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 8080;
+    app.listen(PORT, () => {
+        console.log('listening on port' + PORT);
+    });
+}
+
+export default app;
